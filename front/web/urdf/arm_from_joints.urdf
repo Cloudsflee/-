@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Auto-generated from front/web/joints.json
+  Source SLDASM: (29课最后保存)(答案)夹爪装配体.SLDASM | 装配体（整体）4.SLDASM
+  Notes:
+  1) This URDF uses current demo chain base->j1->j2->j3->j4.
+  2) STL coordinates are assumed to be assembly-global (mm), so link visual origins are auto-offset.
+  3) STL mesh scale is set to 0.001 (mm -> m).
+-->
+<robot name="digital_twin_arm">
+
+  <link name="link_base">
+    <visual name="visual_1">
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../raw/%E8%A3%85%E9%85%8D%E4%BD%93%EF%BC%88%E6%95%B4%E4%BD%93%EF%BC%894%20-%20%E5%BA%95%E5%BA%A7-1.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="mat_base_1">
+        <color rgba="0.4941 0.5412 0.5922 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <link name="link_j1">
+    <visual name="visual_1">
+      <origin xyz="-0.057365 -0.085826 -0.015671" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../raw/%E8%A3%85%E9%85%8D%E4%BD%93%EF%BC%88%E6%95%B4%E4%BD%93%EF%BC%894%20-%20%E6%97%8B%E8%BD%AC%E5%BA%95%E5%BA%A7-1.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="mat_j1_1">
+        <color rgba="0.3059 0.4745 0.6549 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <link name="link_j2">
+    <visual name="visual_1">
+      <origin xyz="-0.227800 -0.108600 -0.171500" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../raw/%E8%A3%85%E9%85%8D%E4%BD%93%EF%BC%88%E6%95%B4%E4%BD%93%EF%BC%894%20-%20BC%E8%BF%9E%E6%9D%86-1.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="mat_j2_1">
+        <color rgba="0.9490 0.5569 0.1686 1.0"/>
+      </material>
+    </visual>
+    <visual name="visual_2">
+      <origin xyz="-0.227800 -0.108600 -0.171500" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../raw/%E8%A3%85%E9%85%8D%E4%BD%93%EF%BC%88%E6%95%B4%E4%BD%93%EF%BC%894%20-%20%E4%B8%89%E8%A7%92%E5%BD%A2%E8%BF%9E%E6%9D%86-1.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="mat_j2_2">
+        <color rgba="0.9490 0.5569 0.1686 1.0"/>
+      </material>
+    </visual>
+    <visual name="visual_3">
+      <origin xyz="-0.227800 -0.108600 -0.171500" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../raw/%E8%A3%85%E9%85%8D%E4%BD%93%EF%BC%88%E6%95%B4%E4%BD%93%EF%BC%894%20-%20%E4%B8%8A%E6%B0%B4%E5%B9%B3%E8%BF%9E%E6%9D%86-1.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="mat_j2_3">
+        <color rgba="0.9490 0.5569 0.1686 1.0"/>
+      </material>
+    </visual>
+    <visual name="visual_4">
+      <origin xyz="-0.227800 -0.108600 -0.171500" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../raw/%E8%A3%85%E9%85%8D%E4%BD%93%EF%BC%88%E6%95%B4%E4%BD%93%EF%BC%894%20-%20%E4%B8%8B%E6%B0%B4%E5%B9%B3%E8%BF%9E%E6%9D%86-1.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="mat_j2_4">
+        <color rgba="0.9490 0.5569 0.1686 1.0"/>
+      </material>
+    </visual>
+    <visual name="visual_5">
+      <origin xyz="-0.227800 -0.108600 -0.171500" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../raw/%E8%A3%85%E9%85%8D%E4%BD%93%EF%BC%88%E6%95%B4%E4%BD%93%EF%BC%894%20-%20C%E8%BD%B4%E6%91%87%E6%9D%86-1.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="mat_j2_5">
+        <color rgba="0.9490 0.5569 0.1686 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <link name="link_j3">
+    <visual name="visual_1">
+      <origin xyz="-0.290500 -0.211200 -0.210000" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../raw/%E8%A3%85%E9%85%8D%E4%BD%93%EF%BC%88%E6%95%B4%E4%BD%93%EF%BC%894%20-%20CD%E8%BF%9E%E6%9D%86-1.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="mat_j3_1">
+        <color rgba="0.3490 0.6314 0.3098 1.0"/>
+      </material>
+    </visual>
+    <visual name="visual_2">
+      <origin xyz="-0.290500 -0.211200 -0.210000" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../raw/%E8%A3%85%E9%85%8D%E4%BD%93%EF%BC%88%E6%95%B4%E4%BD%93%EF%BC%894%20-%20C%E8%BD%B4%E8%BF%9E%E6%9D%86-1.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="mat_j3_2">
+        <color rgba="0.3490 0.6314 0.3098 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <link name="link_j4">
+    <visual name="visual_1">
+      <origin xyz="-0.105500 -0.241200 -0.131900" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../raw/%E8%A3%85%E9%85%8D%E4%BD%93%EF%BC%88%E6%95%B4%E4%BD%93%EF%BC%894%20-%20%E5%A4%B9%E7%88%AA%E6%94%AF%E6%9E%B6%EF%BC%88%E5%A4%A7%EF%BC%89da-1.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="mat_j4_1">
+        <color rgba="0.8824 0.3412 0.3490 1.0"/>
+      </material>
+    </visual>
+    <visual name="visual_2">
+      <origin xyz="-0.105500 -0.241200 -0.131900" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../raw/%E8%A3%85%E9%85%8D%E4%BD%93%EF%BC%88%E6%95%B4%E4%BD%93%EF%BC%894%20-%20%E9%BD%BF%E8%BD%AE1.1-1.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="mat_j4_2">
+        <color rgba="0.8824 0.3412 0.3490 1.0"/>
+      </material>
+    </visual>
+    <visual name="visual_3">
+      <origin xyz="-0.105500 -0.241200 -0.131900" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../raw/%E8%A3%85%E9%85%8D%E4%BD%93%EF%BC%88%E6%95%B4%E4%BD%93%EF%BC%894%20-%20%E9%BD%BF%E8%BD%AE%E6%8A%93%E5%A4%B9%EF%BC%88%E4%B8%8A%EF%BC%891.1-1.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="mat_j4_3">
+        <color rgba="0.8824 0.3412 0.3490 1.0"/>
+      </material>
+    </visual>
+    <visual name="visual_4">
+      <origin xyz="-0.105500 -0.241200 -0.131900" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../raw/%E8%A3%85%E9%85%8D%E4%BD%93%EF%BC%88%E6%95%B4%E4%BD%93%EF%BC%894%20-%20%E9%BD%BF%E8%BD%AE%E6%8A%93%E5%A4%B9%EF%BC%88%E4%B8%8B%EF%BC%89-1.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="mat_j4_4">
+        <color rgba="0.8824 0.3412 0.3490 1.0"/>
+      </material>
+    </visual>
+    <visual name="visual_5">
+      <origin xyz="-0.105500 -0.241200 -0.131900" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="../raw/%E8%A3%85%E9%85%8D%E4%BD%93%EF%BC%88%E6%95%B4%E4%BD%93%EF%BC%894%20-%20%E8%88%B5%E6%9C%BA-1.STL" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="mat_j4_5">
+        <color rgba="0.8824 0.3412 0.3490 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="J1" type="revolute">
+    <parent link="link_base"/>
+    <child link="link_j1"/>
+    <origin xyz="0.057365 0.085826 0.015671" rpy="0 0 0"/>
+    <axis xyz="0.000000 1.000000 0.000000"/>
+    <limit lower="-2.443461" upper="2.443461" effort="10.0" velocity="3.0"/>
+  </joint>
+
+  <joint name="J2" type="revolute">
+    <parent link="link_j1"/>
+    <child link="link_j2"/>
+    <origin xyz="0.170435 0.022774 0.155829" rpy="0 0 0"/>
+    <axis xyz="0.000000 0.000000 1.000000"/>
+    <limit lower="-2.007129" upper="2.007129" effort="10.0" velocity="3.0"/>
+  </joint>
+
+  <joint name="J3" type="revolute">
+    <parent link="link_j2"/>
+    <child link="link_j3"/>
+    <origin xyz="0.062700 0.102600 0.038500" rpy="0 0 0"/>
+    <axis xyz="0.000000 0.000000 1.000000"/>
+    <limit lower="-2.094395" upper="2.094395" effort="10.0" velocity="3.0"/>
+  </joint>
+
+  <joint name="J4" type="revolute">
+    <parent link="link_j3"/>
+    <child link="link_j4"/>
+    <origin xyz="-0.185000 0.030000 -0.078100" rpy="0 0 0"/>
+    <axis xyz="0.000000 0.000000 1.000000"/>
+    <limit lower="-2.094395" upper="2.094395" effort="10.0" velocity="3.0"/>
+  </joint>
+
+</robot>

@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="Try.SLDASM">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.0530971491111353 -0.246568639926266 0.181552944439544"
+        rpy="0 0 0" />
+      <mass
+        value="0.29365153089379" />
+      <inertia
+        ixx="0.000568046016400762"
+        ixy="1.42837012826472E-06"
+        ixz="-6.90943148326388E-06"
+        iyy="0.00103032274010665"
+        iyz="1.3174319370889E-06"
+        izz="0.000571559213356223" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Try.SLDASM/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.498039215686275 0.498039215686275 0.498039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Try.SLDASM/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="link1">
+    <inertial>
+      <origin
+        xyz="-0.0424625001615586 0.00318311099836994 -0.00135505771823763"
+        rpy="0 0 0" />
+      <mass
+        value="0.189438975918824" />
+      <inertia
+        ixx="0.00011949263429623"
+        ixy="2.49562901043624E-06"
+        ixz="6.17367543238298E-06"
+        iyy="0.000113431809640439"
+        iyz="-5.64458492633902E-06"
+        izz="0.000110726987719768" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Try.SLDASM/meshes/link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Try.SLDASM/meshes/link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint1"
+    type="revolute">
+    <origin
+      xyz="-0.056614 -0.18105 -0.15053"
+      rpy="1.736 -1.5708 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="link1" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link2">
+    <inertial>
+      <origin
+        xyz="-0.0149200434619627 0.120227385634365 -0.00203057220617067"
+        rpy="0 0 0" />
+      <mass
+        value="0.191569181053706" />
+      <inertia
+        ixx="0.000288104109777733"
+        ixy="-7.44413683363543E-06"
+        ixz="-1.52203117316225E-07"
+        iyy="7.19248916403791E-05"
+        iyz="-8.83268013759149E-06"
+        izz="0.000319432191736403" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Try.SLDASM/meshes/link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.498039215686275 0.498039215686275 0.498039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Try.SLDASM/meshes/link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint2"
+    type="revolute">
+    <origin
+      xyz="-0.023711 0.007 0"
+      rpy="0 0 -0.94432" />
+    <parent
+      link="link1" />
+    <child
+      link="link2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link4">
+    <inertial>
+      <origin
+        xyz="-0.00365153309487005 -1.56541446472147E-14 3.976263762695E-13"
+        rpy="0 0 0" />
+      <mass
+        value="0.0153521070888643" />
+      <inertia
+        ixx="4.24361544832459E-06"
+        ixy="-2.80579663777987E-21"
+        ixz="-1.56916162201309E-21"
+        iyy="2.24974194990283E-06"
+        iyz="3.57342024622908E-22"
+        izz="2.24974194990283E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Try.SLDASM/meshes/link4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 0.949019607843137 0.909803921568627 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Try.SLDASM/meshes/link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint4"
+    type="revolute">
+    <origin
+      xyz="-0.11941 0.25819 0.0005"
+      rpy="1.3516 0 -1.8482" />
+    <parent
+      link="link2" />
+    <child
+      link="link4" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="link3">
+    <inertial>
+      <origin
+        xyz="-0.0262609353757339 0.177362839762737 0.00267240743828726"
+        rpy="0 0 0" />
+      <mass
+        value="0.0768655854106862" />
+      <inertia
+        ixx="0.000140143402658092"
+        ixy="8.18514750013631E-05"
+        ixz="-3.5033822898376E-06"
+        iyy="9.14799720105301E-05"
+        iyz="5.16882384090567E-06"
+        izz="0.000212786877115661" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Try.SLDASM/meshes/link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.498039215686275 0.498039215686275 0.498039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://Try.SLDASM/meshes/link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint3"
+    type="revolute">
+    <origin
+      xyz="-0.059675 -0.041027 0.0028"
+      rpy="0 0 -1.0482" />
+    <parent
+      link="link1" />
+    <child
+      link="link3" />
+    <axis
+      xyz="0 0 0" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+</robot>

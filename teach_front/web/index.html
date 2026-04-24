@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>机械臂教学辅助系统（演示版）</title>
+    <meta
+      name="description"
+      content="Mechanical Arm Teaching Assistant Demo: joints, kinematics, FEA visualization"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css?v=20260424-teach4" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="title-block">
+          <h1>机械臂教学辅助系统（演示版）</h1>
+          <p>Digital Twin + Kinematics + Visual FEA</p>
+        </div>
+        <div class="top-actions">
+          <button id="btnDemo" class="btn btn-strong">一键教学演示</button>
+          <button id="btnReset" class="btn">整机复位</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel left-panel">
+          <h2>机械臂关节控制</h2>
+          <p class="tip">
+            用于演示关节联动。J2/J3/J4 轴线在父关节坐标系内定义，会随上游关节共同运动。
+          </p>
+          <div id="jointControls" class="joint-list"></div>
+          <div class="inline-actions">
+            <label class="toggle">
+              <input id="toggleAxes" type="checkbox" checked />
+              显示旋转轴线
+            </label>
+            <label class="toggle">
+              <input id="toggleGrid" type="checkbox" checked />
+              显示地面网格
+            </label>
+          </div>
+
+          <h2>教学流程（视频模式）</h2>
+          <div id="lessonList" class="lesson-list"></div>
+          <div class="inline-actions">
+            <button id="btnPrevLesson" class="btn">上一步</button>
+            <button id="btnNextLesson" class="btn">下一步</button>
+            <button id="btnAutoLesson" class="btn btn-strong">自动播放</button>
+          </div>
+          <p id="lessonSpeech" class="speech"></p>
+
+          <h2>正逆解交互</h2>
+          <div class="ik-grid">
+            <label>
+              X (mm)
+              <input id="ikX" type="number" step="1" value="210" />
+            </label>
+            <label>
+              Y (mm)
+              <input id="ikY" type="number" step="1" value="80" />
+            </label>
+            <label>
+              Z (mm)
+              <input id="ikZ" type="number" step="1" value="180" />
+            </label>
+          </div>
+          <div class="inline-actions">
+            <button id="btnSolveIK" class="btn btn-strong">执行逆解</button>
+            <button id="btnSolveFK" class="btn">计算正解</button>
+          </div>
+          <p id="ikStatus" class="status-line">等待求解</p>
+        </section>
+
+        <section class="panel viewport-panel">
+          <div id="viewport"></div>
+          <div class="hud">
+            <div class="hud-item">
+              <span>末端位置</span>
+              <strong id="eefPos">X 0 | Y 0 | Z 0</strong>
+            </div>
+            <div class="hud-item">
+              <span>坐标系</span>
+              <strong id="originText">原点 = J1轴线与地面交点</strong>
+            </div>
+            <div class="hud-item">
+              <span>当前模式</span>
+              <strong id="modeText">手动控制</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel right-panel">
+          <h2>有限元可视化面板</h2>
+          <p class="tip">
+            该模块用于教学展示，支持夸张形变与高对比热力图，便于视频观感。
+          </p>
+          <label class="slider-label">
+            工况载荷（演示值）:
+            <span id="feaLoadText">50%</span>
+            <input id="feaLoad" type="range" min="0" max="100" value="50" />
+          </label>
+          <label class="slider-label">
+            形变夸张倍数:
+            <span id="feaExaggerationText">120%</span>
+            <input
+              id="feaExaggeration"
+              type="range"
+              min="20"
+              max="200"
+              value="120"
+            />
+          </label>
+          <div class="inline-actions">
+            <button id="btnRunFea" class="btn btn-strong">运行有限元演示</button>
+            <button id="btnPauseFea" class="btn">暂停形变动画</button>
+          </div>
+          <div class="metric-grid">
+            <div class="metric">
+              <span>最大等效应力</span>
+              <strong id="metricStress">0 MPa</strong>
+            </div>
+            <div class="metric">
+              <span>最大位移</span>
+              <strong id="metricDisp">0 mm</strong>
+            </div>
+            <div class="metric">
+              <span>安全系数</span>
+              <strong id="metricSf">0</strong>
+            </div>
+            <div class="metric">
+              <span>风险等级</span>
+              <strong id="metricRisk">-</strong>
+            </div>
+          </div>
+          <canvas id="feaChart" width="360" height="180"></canvas>
+          <div class="legend">
+            <div><i class="c1"></i>低应力</div>
+            <div><i class="c2"></i>中应力</div>
+            <div><i class="c3"></i>高应力</div>
+            <div><i class="c4"></i>极限区</div>
+          </div>
+
+          <h2>关节标定（演示）</h2>
+          <div class="calib">
+            <label>
+              当前关节
+              <select id="calibJoint"></select>
+            </label>
+            <label>
+              Pivot X
+              <input id="pivotX" type="number" step="0.1" />
+            </label>
+            <label>
+              Pivot Y
+              <input id="pivotY" type="number" step="0.1" />
+            </label>
+            <label>
+              Pivot Z
+              <input id="pivotZ" type="number" step="0.1" />
+            </label>
+            <label>
+              Axis X
+              <input id="axisX" type="number" step="0.01" />
+            </label>
+            <label>
+              Axis Y
+              <input id="axisY" type="number" step="0.01" />
+            </label>
+            <label>
+              Axis Z
+              <input id="axisZ" type="number" step="0.01" />
+            </label>
+          </div>
+          <div class="inline-actions">
+            <button id="btnApplyFrame" class="btn">应用轴心与轴线</button>
+            <button id="btnWriteSelectedJ" class="btn btn-strong">
+              Write Selected J
+            </button>
+          </div>
+
+          <h2>运行日志</h2>
+          <pre id="logs" class="logs"></pre>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="./app.js?v=20260424-teach4"></script>
+  </body>
+</html>

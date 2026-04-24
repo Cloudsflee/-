@@ -1,0 +1,397 @@
+:root {
+  --bg: #f1f4f8;
+  --panel: #ffffff;
+  --line: #d6dee8;
+  --text: #1e2a38;
+  --muted: #5f6f84;
+  --accent: #0466c8;
+  --accent-strong: #034078;
+  --good: #3a8f46;
+  --warn: #d9841f;
+  --risk: #c92a2a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at 15% 0%, #ffffff 0%, #ecf2f9 34%, #dfe9f3 100%);
+  color: var(--text);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.app-shell {
+  width: min(1800px, 96vw);
+  margin: 16px auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ffffff 0%, #f5faff 100%);
+}
+
+.title-block h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.title-block p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 340px minmax(520px, 1fr) 380px;
+  gap: 12px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.panel h2 {
+  margin: 4px 0 8px;
+  font-size: 16px;
+}
+
+.tip {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.btn {
+  border: 1px solid #8ba0b8;
+  background: #f8fbff;
+  color: #183049;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #eef6ff;
+}
+
+.btn-strong {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+  color: #fff;
+  border-color: transparent;
+}
+
+.btn-strong:hover {
+  filter: brightness(1.05);
+}
+
+.inline-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.joint-list {
+  display: grid;
+  gap: 10px;
+}
+
+.joint-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+  background: #fcfeff;
+}
+
+.joint-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.joint-name {
+  font-weight: 600;
+}
+
+.joint-value {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.joint-card input[type="range"] {
+  width: 100%;
+}
+
+.lesson-list {
+  display: grid;
+  gap: 7px;
+}
+
+.lesson-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+  cursor: pointer;
+  background: #fcfeff;
+}
+
+.lesson-item.active {
+  border-color: var(--accent);
+  background: #eaf4ff;
+}
+
+.lesson-title {
+  margin: 0 0 2px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.lesson-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.speech {
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #f4f8fc;
+  color: #204264;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ik-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ik-grid label,
+.calib label,
+.slider-label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ik-grid input,
+.calib input,
+.calib select {
+  width: 100%;
+  border: 1px solid #becbda;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 13px;
+  color: var(--text);
+  background: #fff;
+}
+
+.status-line {
+  margin: 8px 0 0;
+  border-radius: 10px;
+  background: #f3f8ff;
+  padding: 8px;
+  color: #11426e;
+  font-size: 13px;
+}
+
+.viewport-panel {
+  position: relative;
+  min-height: 740px;
+  overflow: hidden;
+  padding: 0;
+}
+
+#viewport {
+  width: 100%;
+  height: 740px;
+  border-radius: 14px;
+}
+
+.hud {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hud-item {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  background: rgba(12, 24, 39, 0.62);
+  color: #fff;
+  padding: 8px 10px;
+  min-width: 220px;
+}
+
+.hud-item span {
+  display: block;
+  color: #d5e9ff;
+  font-size: 11px;
+}
+
+.hud-item strong {
+  font-size: 13px;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.metric {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+  background: #fcfdff;
+}
+
+.metric span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.metric strong {
+  font-size: 18px;
+}
+
+#feaChart {
+  width: 100%;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #f4f8fc 0%, #ffffff 100%);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legend i {
+  display: inline-block;
+  width: 18px;
+  height: 8px;
+  border-radius: 99px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.legend .c1 {
+  background: #2f84d0;
+}
+
+.legend .c2 {
+  background: #73b97c;
+}
+
+.legend .c3 {
+  background: #efb340;
+}
+
+.legend .c4 {
+  background: #de2d26;
+}
+
+.calib {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.logs {
+  margin: 8px 0 0;
+  border: 1px solid var(--line);
+  background: #f8fbff;
+  border-radius: 10px;
+  min-height: 150px;
+  max-height: 220px;
+  padding: 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #1d3f62;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1500px) {
+  .layout {
+    grid-template-columns: 320px minmax(480px, 1fr);
+  }
+
+  .right-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .app-shell {
+    width: 98vw;
+    margin: 8px auto;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .left-panel,
+  .right-panel {
+    order: 2;
+  }
+
+  .viewport-panel {
+    order: 1;
+    min-height: 540px;
+  }
+
+  #viewport {
+    height: 540px;
+  }
+}

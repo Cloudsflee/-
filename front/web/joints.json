@@ -1,0 +1,377 @@
+{
+  "note": "default mapping J1~J4",
+  "pivotSpace": "world",
+  "modelBasePathCandidates": [
+    "./raw/",
+    "../models/raw/",
+    "/models/raw/",
+    "/front/models/raw/"
+  ],
+  "collisionPairs": [
+    {
+      "a": "base",
+      "b": "j2",
+      "maxOverlapRatio": 0.025
+    },
+    {
+      "a": "base",
+      "b": "j3",
+      "maxOverlapRatio": 0.02
+    },
+    {
+      "a": "j1",
+      "b": "j3",
+      "maxOverlapRatio": 0.02
+    },
+    {
+      "a": "j2",
+      "b": "j4",
+      "maxOverlapRatio": 0.01
+    }
+  ],
+  "parts": [
+    {
+      "target": "base",
+      "color": "#7e8a97",
+      "files": [
+        "装配体（整体）4 - 底座-1.STL"
+      ]
+    },
+    {
+      "target": "j1",
+      "color": "#4e79a7",
+      "files": [
+        "装配体（整体）4 - 旋转底座-1.STL"
+      ]
+    },
+    {
+      "target": "j2",
+      "color": "#f28e2b",
+      "files": [
+        "装配体（整体）4 - BC连杆-1.STL",
+        "装配体（整体）4 - 三角形连杆-1.STL",
+        "装配体（整体）4 - 上水平连杆-1.STL",
+        "装配体（整体）4 - 下水平连杆-1.STL",
+        "装配体（整体）4 - C轴摇杆-1.STL"
+      ]
+    },
+    {
+      "target": "j3",
+      "color": "#59a14f",
+      "files": [
+        "装配体（整体）4 - CD连杆-1.STL",
+        "装配体（整体）4 - C轴连杆-1.STL"
+      ]
+    },
+    {
+      "target": "j4",
+      "color": "#e15759",
+      "files": [
+        "装配体（整体）4 - 夹爪支架（大）da-1.STL",
+        "装配体（整体）4 - 齿轮1.1-1.STL",
+        "装配体（整体）4 - 齿轮抓夹（上）1.1-1.STL",
+        "装配体（整体）4 - 齿轮抓夹（下）-1.STL",
+        "装配体（整体）4 - 舵机-1.STL"
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "name": "J1",
+      "target": "j1",
+      "servoId": 1,
+      "axis": "y",
+      "invert": false,
+      "min": 0,
+      "max": 1000,
+      "guardMin": 120,
+      "guardMax": 880,
+      "minDeg": -140,
+      "maxDeg": 140,
+      "defaultPos": 500,
+      "defaultTime": 300,
+      "pivot": [
+        57.36539173126221,
+        85.82643961906433,
+        15.670886993408203
+      ],
+      "pivotAdjust": [
+        0,
+        0,
+        0
+      ],
+      "servoMapPoints": [
+        {
+          "deg": -140,
+          "pos": 0
+        },
+        {
+          "deg": 140,
+          "pos": 1000
+        }
+      ],
+      "backlash": {
+        "enabled": false,
+        "forwardPos": 0,
+        "reversePos": 0,
+        "switchExtraPos": 0
+      }
+    },
+    {
+      "name": "J2",
+      "target": "j2",
+      "servoId": 2,
+      "axis": "x",
+      "invert": false,
+      "min": 0,
+      "max": 1000,
+      "guardMin": 180,
+      "guardMax": 820,
+      "minDeg": -115,
+      "maxDeg": 115,
+      "defaultPos": 500,
+      "defaultTime": 300,
+      "pivot": [
+        227.8,
+        108.6,
+        171.5
+      ],
+      "pivotAdjust": [
+        0,
+        0,
+        0
+      ],
+      "collisionGuardEnabled": false,
+      "servoMapPoints": [
+        {
+          "deg": -115,
+          "pos": 0
+        },
+        {
+          "deg": 115,
+          "pos": 1000
+        }
+      ],
+      "backlash": {
+        "enabled": false,
+        "forwardPos": 0,
+        "reversePos": 0,
+        "switchExtraPos": 0
+      }
+    },
+    {
+      "name": "J3",
+      "target": "j3",
+      "servoId": 3,
+      "axis": "z",
+      "invert": false,
+      "min": 0,
+      "max": 1000,
+      "guardMin": 180,
+      "guardMax": 820,
+      "minDeg": -120,
+      "maxDeg": 120,
+      "defaultPos": 500,
+      "defaultTime": 300,
+      "pivot": [
+        290.5,
+        211.2,
+        210
+      ],
+      "pivotAdjust": [
+        0,
+        0,
+        0
+      ],
+      "closureEnabled": true,
+      "closureParentTarget": "j2",
+      "closureGain": 0.9,
+      "closureMaxDeg": 75,
+      "closureIterations": 4,
+      "closurePick": "largest",
+      "closureClusterCount": 4,
+      "closureMinClusterPoints": 10,
+      "closureClusterRole": "secondary",
+      "collisionGuardEnabled": false,
+      "servoMapPoints": [
+        {
+          "deg": -120,
+          "pos": 0
+        },
+        {
+          "deg": 120,
+          "pos": 1000
+        }
+      ],
+      "backlash": {
+        "enabled": false,
+        "forwardPos": 0,
+        "reversePos": 0,
+        "switchExtraPos": 0
+      }
+    },
+    {
+      "name": "J4",
+      "target": "j4",
+      "servoId": 4,
+      "axis": "z",
+      "invert": false,
+      "min": 0,
+      "max": 1000,
+      "guardMin": 180,
+      "guardMax": 820,
+      "minDeg": -120,
+      "maxDeg": 120,
+      "defaultPos": 500,
+      "defaultTime": 300,
+      "pivot": [
+        105.5,
+        241.2,
+        131.9
+      ],
+      "pivotAdjust": [
+        0,
+        0,
+        0
+      ],
+      "closureEnabled": true,
+      "closureParentTarget": "j3",
+      "closureGain": 0.7,
+      "closureMaxDeg": 45,
+      "closureIterations": 3,
+      "closurePick": "largest",
+      "closureClusterCount": 3,
+      "closureMinClusterPoints": 8,
+      "closureClusterRole": "primary",
+      "servoMapPoints": [
+        {
+          "deg": -120,
+          "pos": 0
+        },
+        {
+          "deg": 120,
+          "pos": 1000
+        }
+      ],
+      "backlash": {
+        "enabled": false,
+        "forwardPos": 0,
+        "reversePos": 0,
+        "switchExtraPos": 0
+      }
+    }
+  ],
+  "physicalKinematics": {
+    "enabled": false,
+    "type": "four_bar_dual_hole",
+    "note": "Fill all dimensions from CAD drawings, then set enabled=true.",
+    "space": "robot_local",
+    "planeAxis": "x",
+    "driverTarget": "j2",
+    "branch": "closest",
+    "joints": {
+      "j2": {
+        "target": "j2",
+        "pivot": [
+          227.8,
+          108.6,
+          171.5
+        ],
+        "activeLinkLength": 135.0453738,
+        "angleOffsetDeg": 0
+      },
+      "j3": {
+        "target": "j3",
+        "pivot": [
+          290.5,
+          211.2,
+          210
+        ],
+        "activeLinkLength": 145.0310282,
+        "angleOffsetDeg": 0
+      },
+      "j4": {
+        "target": "j4",
+        "pivot": [
+          105.5,
+          241.2,
+          131.9
+        ],
+        "angleOffsetDeg": 0
+      }
+    },
+    "endEffector": {
+      "yellowHoleLocal": [
+        0,
+        0,
+        0
+      ],
+      "greenHoleLocal": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "demoKinematics": {
+    "baseHeight": 86,
+    "link2": 135.0453738,
+    "link3": 145.0310282,
+    "tool": 70,
+    "wristPitchDeg": 0
+  },
+  "demoFea": {
+    "yieldStressMpa": 210,
+    "dynamicGain": 0.35,
+    "payloadScale": 1,
+    "sections": {
+      "j2": {
+        "leverMm": 135.0453738,
+        "strengthArea": 90,
+        "compliance": 0.011
+      },
+      "j3": {
+        "leverMm": 145.0310282,
+        "strengthArea": 78,
+        "compliance": 0.014
+      },
+      "j4": {
+        "leverMm": 70,
+        "strengthArea": 64,
+        "compliance": 0.019
+      }
+    }
+  },
+  "demoRuntime": {
+    "enabled": false,
+    "autoFea": true,
+    "payloadNewton": 8,
+    "elbow": "down",
+    "wristPitchDeg": 0,
+    "target": {
+      "x": 240,
+      "y": 170,
+      "z": 0
+    }
+  },
+  "assemblyLock": {
+    "enabled": true,
+    "disableCouplings": true,
+    "autoInferPivots": true,
+    "maxAutoShiftMm": 280,
+    "source": "装配体（整体）4.SLDASM + 全部SLDPRT (Pack and Go)",
+    "note": "Use rigid assembly hierarchy for stable demo. Disable closure/pin heuristics to avoid model flying."
+  },
+  "motionLocks": {
+    "axisByTarget": {
+      "j2": "x"
+    },
+    "parentAxisByTarget": {
+      "j2": [
+        1,
+        0,
+        0
+      ]
+    }
+  }
+}

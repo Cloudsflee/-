@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "name": "Robot Teaching Assistant Demo",
+    "version": "1.0.0",
+    "buildDate": "2026-04-24"
+  },
+  "assetVersion": "20260424-teach4",
+  "modelBasePath": "./models/raw/",
+  "originJoint": "J1",
+  "originMode": "j1_ground",
+  "linkage": {
+    "baseHeightMm": 88.5,
+    "activeLinkLengthMm": {
+      "J2": 135.045,
+      "J3": 145.031
+    },
+    "activeLinkLengthInch": {
+      "J2": 5.316747,
+      "J3": 5.709883
+    }
+  },
+  "parts": [
+    {
+      "name": "Base Fixed",
+      "target": "base",
+      "color": "#8a95a3",
+      "feaWeight": 0.04,
+      "files": [
+        "base_fixed.stl"
+      ]
+    },
+    {
+      "name": "Base Rotary",
+      "target": "j1",
+      "color": "#3f78b7",
+      "feaWeight": 0.08,
+      "files": [
+        "base_rotary.stl"
+      ]
+    },
+    {
+      "name": "Main Arm Linkage",
+      "target": "j2",
+      "color": "#f19131",
+      "feaWeight": 0.78,
+      "files": [
+        "link_bc.stl",
+        "link_triangle.stl",
+        "link_upper_horizontal.stl",
+        "link_lower_horizontal.stl",
+        "link_c_axis_rocker.stl"
+      ]
+    },
+    {
+      "name": "Secondary Arm Linkage",
+      "target": "j3",
+      "color": "#54a24a",
+      "feaWeight": 0.9,
+      "files": [
+        "link_cd.stl",
+        "link_c_axis.stl"
+      ]
+    },
+    {
+      "name": "End Effector",
+      "target": "j4",
+      "color": "#df5454",
+      "feaWeight": 0.66,
+      "files": [
+        "gripper_bracket.stl",
+        "gear_main.stl",
+        "gear_gripper_upper.stl",
+        "gear_gripper_lower.stl",
+        "servo.stl"
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "name": "J1",
+      "target": "j1",
+      "parent": null,
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "pivot": [
+        217.6,
+        88.5,
+        181.5
+      ],
+      "minDeg": -140,
+      "maxDeg": 140,
+      "defaultDeg": 0
+    },
+    {
+      "name": "J2",
+      "target": "j2",
+      "parent": "J1",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "pivot": [
+        227.8,
+        108.6,
+        171.5
+      ],
+      "minDeg": -115,
+      "maxDeg": 115,
+      "defaultDeg": 12
+    },
+    {
+      "name": "J3",
+      "target": "j3",
+      "parent": "J2",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "pivot": [
+        252.6,
+        237.5,
+        188.0
+      ],
+      "minDeg": -120,
+      "maxDeg": 120,
+      "defaultDeg": -14
+    },
+    {
+      "name": "J4",
+      "target": "j4",
+      "parent": "J3",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "pivot": [
+        82.0,
+        235.0,
+        124.0
+      ],
+      "minDeg": -120,
+      "maxDeg": 120,
+      "defaultDeg": 10
+    }
+  ],
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "零位与坐标系认知",
+      "angles": {
+        "J1": 0,
+        "J2": 0,
+        "J3": 0,
+        "J4": 0
+      },
+      "target": {
+        "x": 240,
+        "y": 0,
+        "z": 120
+      },
+      "load": 20,
+      "speech": "展示机械臂标准零位，并解释世界坐标系与关节坐标系的差异。"
+    },
+    {
+      "id": "L2",
+      "title": "关节解耦与联动",
+      "angles": {
+        "J1": 28,
+        "J2": 36,
+        "J3": -22,
+        "J4": 14
+      },
+      "target": {
+        "x": 210,
+        "y": 115,
+        "z": 178
+      },
+      "load": 38,
+      "speech": "观察 J1 旋转导致 J2 平面整体转向，验证串联坐标系传递关系。"
+    },
+    {
+      "id": "L3",
+      "title": "逆解驱动到目标点",
+      "angles": {
+        "J1": -18,
+        "J2": 48,
+        "J3": -44,
+        "J4": 22
+      },
+      "target": {
+        "x": 195,
+        "y": -62,
+        "z": 205
+      },
+      "load": 55,
+      "speech": "输入末端目标点，自动生成关节解，展示逆运动学过程。"
+    },
+    {
+      "id": "L4",
+      "title": "有限元极限工况演示",
+      "angles": {
+        "J1": 42,
+        "J2": 70,
+        "J3": -55,
+        "J4": 34
+      },
+      "target": {
+        "x": 160,
+        "y": 140,
+        "z": 225
+      },
+      "load": 86,
+      "speech": "施加高载荷并放大变形，突出应力集中与安全因子变化。"
+    }
+  ]
+}

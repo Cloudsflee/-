@@ -1,0 +1,17 @@
+# GCC build outputs
+gcc/build/
+
+# Common editor/temp files
+*.tmp
+*.log
+*.swp
+*.bak
+
+
+# Node gateway artifacts
+front/gateway/node_modules/
+front/gateway/.npm_cache/
+front/gateway/npm-debug.log*
+
+# Local mirrored STL cache for static serving from front/web
+front/web/raw/
