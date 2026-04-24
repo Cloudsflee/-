@@ -1,0 +1,251 @@
+{
+  "generatedAt": "2026-04-24T17:24:51.927Z",
+  "source": {
+    "urdf": "Demo1/urdf/Try.SLDASM.urdf",
+    "csv": "Demo1/urdf/Try.SLDASM.csv"
+  },
+  "warnings": [
+    {
+      "type": "invalid_axis_inferred",
+      "joint": "joint3",
+      "parent": "link1",
+      "child": "link3",
+      "axisRaw": [
+        0,
+        0,
+        0
+      ],
+      "inferredFrom": "sibling:joint2",
+      "inferredAxis": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "rootLink": "base_link",
+  "links": [
+    {
+      "name": "base_link",
+      "target": "base",
+      "meshFilename": "package://Try.SLDASM/meshes/base_link.STL",
+      "transformedMesh": "demo1_global_base_link.STL",
+      "colorRgba": "0.498039215686275 0.498039215686275 0.498039215686275 1",
+      "worldOriginM": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "link1",
+      "target": "j1",
+      "meshFilename": "package://Try.SLDASM/meshes/link1.STL",
+      "transformedMesh": "demo1_global_link1.STL",
+      "colorRgba": "1 1 1 1",
+      "worldOriginM": [
+        -0.056614,
+        -0.18105,
+        -0.15053
+      ]
+    },
+    {
+      "name": "link2",
+      "target": "j2",
+      "meshFilename": "package://Try.SLDASM/meshes/link2.STL",
+      "transformedMesh": "demo1_global_link2.STL",
+      "colorRgba": "0.498039215686275 0.498039215686275 0.498039215686275 1",
+      "worldOriginM": [
+        -0.063519,
+        -0.182201,
+        -0.174241
+      ]
+    },
+    {
+      "name": "link4",
+      "target": "j4",
+      "meshFilename": "package://Try.SLDASM/meshes/link4.STL",
+      "transformedMesh": "demo1_global_link4.STL",
+      "colorRgba": "1 0.949019607843137 0.909803921568627 1",
+      "worldOriginM": [
+        -0.308168,
+        -0.223497,
+        -0.035092
+      ]
+    },
+    {
+      "name": "link3",
+      "target": "j3",
+      "meshFilename": "package://Try.SLDASM/meshes/link3.STL",
+      "transformedMesh": "demo1_global_link3.STL",
+      "colorRgba": "0.498039215686275 0.498039215686275 0.498039215686275 1",
+      "worldOriginM": [
+        -0.015685,
+        -0.177065,
+        -0.210205
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "name": "joint1",
+      "type": "revolute",
+      "parent": "base_link",
+      "child": "link1",
+      "target": "j1",
+      "parentTarget": "base",
+      "originXyzM": [
+        -0.056614,
+        -0.18105,
+        -0.15053
+      ],
+      "originRpyRad": [
+        1.736,
+        -1.5708,
+        0
+      ],
+      "axisLocal": [
+        1,
+        0,
+        0
+      ],
+      "axisParent": [
+        -0.000004,
+        0,
+        1
+      ],
+      "axisWorld": [
+        -0.000004,
+        0,
+        1
+      ],
+      "pivotWorldM": [
+        -0.056614,
+        -0.18105,
+        -0.15053
+      ],
+      "limitLower": 0,
+      "limitUpper": 0
+    },
+    {
+      "name": "joint2",
+      "type": "revolute",
+      "parent": "link1",
+      "child": "link2",
+      "target": "j2",
+      "parentTarget": "j1",
+      "originXyzM": [
+        -0.023711,
+        0.007,
+        0
+      ],
+      "originRpyRad": [
+        0,
+        0,
+        -0.94432
+      ],
+      "axisLocal": [
+        0,
+        0,
+        1
+      ],
+      "axisParent": [
+        0,
+        0,
+        1
+      ],
+      "axisWorld": [
+        0.164453,
+        -0.986385,
+        0.000001
+      ],
+      "pivotWorldM": [
+        -0.063519,
+        -0.182201,
+        -0.174241
+      ],
+      "limitLower": 0,
+      "limitUpper": 0
+    },
+    {
+      "name": "joint4",
+      "type": "revolute",
+      "parent": "link2",
+      "child": "link4",
+      "target": "j4",
+      "parentTarget": "j2",
+      "originXyzM": [
+        -0.11941,
+        0.25819,
+        0.0005
+      ],
+      "originRpyRad": [
+        1.3516,
+        0,
+        -1.8482
+      ],
+      "axisLocal": [
+        1,
+        0,
+        0
+      ],
+      "axisParent": [
+        -0.27386,
+        -0.96177,
+        0
+      ],
+      "axisWorld": [
+        0.337373,
+        0.056247,
+        -0.939689
+      ],
+      "pivotWorldM": [
+        -0.308168,
+        -0.223497,
+        -0.035092
+      ],
+      "limitLower": 0,
+      "limitUpper": 0
+    },
+    {
+      "name": "joint3",
+      "type": "revolute",
+      "parent": "link1",
+      "child": "link3",
+      "target": "j3",
+      "parentTarget": "j1",
+      "originXyzM": [
+        -0.059675,
+        -0.041027,
+        0.0028
+      ],
+      "originRpyRad": [
+        0,
+        0,
+        -1.0482
+      ],
+      "axisLocal": [
+        0,
+        0,
+        1
+      ],
+      "axisParent": [
+        0,
+        0,
+        1
+      ],
+      "axisWorld": [
+        0.164453,
+        -0.986385,
+        0.000001
+      ],
+      "pivotWorldM": [
+        -0.015685,
+        -0.177065,
+        -0.210205
+      ],
+      "limitLower": 0,
+      "limitUpper": 0
+    }
+  ]
+}

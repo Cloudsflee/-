@@ -1,21 +1,21 @@
-import * as THREE from "./vendor/three/three.module.js?v=20260424-1844";
-import { OrbitControls } from "./vendor/three/jsm/controls/OrbitControls.js?v=20260424-1844";
-import { STLLoader } from "./vendor/three/jsm/loaders/STLLoader.js?v=20260424-1844";
+import * as THREE from "./vendor/three/three.module.js?v=20260424-urdf1";
+import { OrbitControls } from "./vendor/three/jsm/controls/OrbitControls.js?v=20260424-urdf1";
+import { STLLoader } from "./vendor/three/jsm/loaders/STLLoader.js?v=20260424-urdf1";
 import {
   DEFAULT_DEMO_ARM_MODEL,
   normalizeDemoArmModel,
   forwardKinematics as runDemoForwardKinematics,
   inverseKinematics as runDemoInverseKinematics
-} from "./modules/demo_kinematics.js?v=20260424-1844";
+} from "./modules/demo_kinematics.js?v=20260424-urdf1";
 import {
   DEFAULT_PSEUDO_FEA_MODEL,
   normalizePseudoFeaModel,
   evaluatePseudoFea
-} from "./modules/demo_fea.js?v=20260424-1844";
+} from "./modules/demo_fea.js?v=20260424-urdf1";
 
 if (typeof window !== "undefined") {
   window.__APP_MODULE_LOADED__ = true;
-  window.__APP_MODULE_STAMP__ = "20260424-1844";
+  window.__APP_MODULE_STAMP__ = "20260424-urdf1";
 }
 
 const wsUrlInput = document.getElementById("wsUrl");
@@ -35,6 +35,13 @@ const TARGET_ORDER = ["base", "j1", "j2", "j3", "j4"];
 const PRESET_STORAGE_KEY = "arm_joint_runtime_presets_v1";
 const PRESET_SCHEMA_VERSION = 1;
 const PRESET_MAX_COUNT = 40;
+
+function defaultParentTargetForTarget(target) {
+  const key = String(target || "").trim().toLowerCase();
+  const idx = TARGET_ORDER.indexOf(key);
+  if (idx <= 0) return "base";
+  return TARGET_ORDER[idx - 1];
+}
 
 const FALLBACK_CONFIG = {
   note: "fallback",
@@ -103,6 +110,7 @@ const FALLBACK_CONFIG = {
     {
       name: "J1",
       target: "j1",
+      parentTarget: "base",
       servoId: 1,
       axis: "y",
       invert: false,
@@ -119,6 +127,7 @@ const FALLBACK_CONFIG = {
     {
       name: "J2",
       target: "j2",
+      parentTarget: "j1",
       servoId: 2,
       axis: "x",
       invert: false,
@@ -135,6 +144,7 @@ const FALLBACK_CONFIG = {
     {
       name: "J3",
       target: "j3",
+      parentTarget: "j2",
       servoId: 3,
       axis: "z",
       invert: false,
@@ -151,6 +161,7 @@ const FALLBACK_CONFIG = {
     {
       name: "J4",
       target: "j4",
+      parentTarget: "j3",
       servoId: 4,
       axis: "z",
       invert: false,
@@ -1886,6 +1897,7 @@ function buildJointConfigPatchFromState(state) {
   return {
     name: String(state.name || ""),
     target: String(state.target || ""),
+    parentTarget: String(state.parentTarget || defaultParentTargetForTarget(state.target)).trim().toLowerCase(),
     servoId: getJointServoId(state),
     servoMapPoints: cloneServoMapPoints(state.servoMapPoints, state),
     backlash: normalizeBacklashConfig(state.backlash),
@@ -1924,6 +1936,7 @@ function applyStatePatchToConfigJointEntry(entry, state) {
   const patch = buildJointConfigPatchFromState(state);
   entry.name = patch.name;
   entry.target = patch.target;
+  entry.parentTarget = patch.parentTarget;
   entry.servoId = patch.servoId;
   entry.servoMapPoints = patch.servoMapPoints;
   entry.backlash = patch.backlash;
@@ -2162,6 +2175,7 @@ function captureJointSnapshot(state) {
   const pivot = normalizePivotArray(state.pivot, [0, 0, 0]);
   return {
     target: String(state.target || ""),
+    parentTarget: String(state.parentTarget || defaultParentTargetForTarget(state.target)).trim().toLowerCase(),
     name: String(state.name || ""),
     servoId: getJointServoId(state),
     servoMapPoints: cloneServoMapPoints(state.servoMapPoints, state),
@@ -3297,6 +3311,9 @@ function applyPresetJointToState(state, presetJoint) {
 
   const oldId = state.lastServoIdForPoll;
 
+  state.parentTarget = String(
+    presetJoint.parentTarget ?? state.parentTarget ?? defaultParentTargetForTarget(state.target)
+  ).trim().toLowerCase();
   state.servoId = clampInt(presetJoint.servoId ?? state.servoId, 1, 253);
   state.lastServoIdForPoll = state.servoId;
   state.min = clampInt(presetJoint.min ?? state.min, 0, 1000);
@@ -3540,7 +3557,7 @@ function initViewer() {
   return true;
 }
 
-function createRobotHierarchy() {
+function createRobotHierarchy(config = null) {
   robotRoot = new THREE.Group();
   displayRoot.clear();
   displayRoot.add(robotRoot);
@@ -3556,25 +3573,39 @@ function createRobotHierarchy() {
     groups[target] = new THREE.Group();
     meshes[target] = new THREE.Group();
     groups[target].add(meshes[target]);
+    if (target !== "base") {
+      pivots[target] = new THREE.Group();
+    }
   });
 
-  pivots.j1 = new THREE.Group();
-  pivots.j2 = new THREE.Group();
-  pivots.j3 = new THREE.Group();
-  pivots.j4 = new THREE.Group();
-
   robotRoot.add(groups.base);
-  robotRoot.add(pivots.j1);
-  pivots.j1.add(groups.j1);
+  const jointParentByTarget = new Map();
+  if (Array.isArray(config?.joints)) {
+    config.joints.forEach((joint) => {
+      const target = String(joint?.target || "").trim().toLowerCase();
+      if (!target || target === "base") return;
+      const parentTarget = String(
+        joint?.parentTarget || defaultParentTargetForTarget(target)
+      ).trim().toLowerCase();
+      jointParentByTarget.set(target, parentTarget || "base");
+    });
+  }
 
-  groups.j1.add(pivots.j2);
-  pivots.j2.add(groups.j2);
+  TARGET_ORDER.forEach((target) => {
+    if (target === "base") return;
+    const pivot = pivots[target];
+    const group = groups[target];
+    if (!pivot || !group) return;
 
-  groups.j2.add(pivots.j3);
-  pivots.j3.add(groups.j3);
-
-  groups.j3.add(pivots.j4);
-  pivots.j4.add(groups.j4);
+    const fromConfig = jointParentByTarget.get(target);
+    let parentTarget = String(fromConfig || defaultParentTargetForTarget(target)).toLowerCase();
+    if (!groups[parentTarget] || parentTarget === target) {
+      parentTarget = defaultParentTargetForTarget(target);
+    }
+    const parentGroup = groups[parentTarget] || groups.base || robotRoot;
+    parentGroup.add(pivot);
+    pivot.add(group);
+  });
 
   groupsByTarget = groups;
   meshGroupsByTarget = meshes;
@@ -3888,11 +3919,16 @@ function maybeAutoInferAssemblyPivots() {
   const maxShift = Math.max(5, toFiniteNumber(assemblyLockRuntime.maxAutoShiftMm, 280));
   const results = [];
 
-  for (let i = 1; i < TARGET_ORDER.length; i++) {
-    const childTarget = TARGET_ORDER[i];
-    const parentTarget = TARGET_ORDER[i - 1];
-    const childState = findJointStateByTarget(childTarget);
+  for (const childState of jointStates) {
     if (!childState) continue;
+    const childTarget = String(childState.target || "").trim().toLowerCase();
+    if (!childTarget || childTarget === "base") continue;
+    let parentTarget = String(
+      childState.parentTarget || defaultParentTargetForTarget(childTarget)
+    ).trim().toLowerCase();
+    if (!parentTarget || parentTarget === childTarget) {
+      parentTarget = defaultParentTargetForTarget(childTarget);
+    }
 
     const parentBox = getTargetMeshWorldBox(parentTarget);
     const childBox = getStateMeshWorldBox(childState);
@@ -6081,6 +6117,7 @@ function initJointStates(config) {
     const state = {
       name: String(joint.name || `J${jointStates.length + 1}`),
       target,
+      parentTarget: String(joint.parentTarget || defaultParentTargetForTarget(target)).trim().toLowerCase(),
       servoId: clampInt(joint.servoId ?? (jointStates.length + 1), 1, 253),
       pivotSpace: normalizePivotSpace(joint.pivotSpace, configPivotSpace),
       closureEnabled: joint.closureEnabled === true,
@@ -6327,7 +6364,7 @@ async function boot() {
   }
 
   setViewerStatus("loading models...");
-  createRobotHierarchy();
+  createRobotHierarchy(config);
   initJointStates(config);
   renderServoPanelSafely(jointStates);
 

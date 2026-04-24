@@ -1,114 +1,43 @@
-# 机械臂教学辅助系统（teach_front）
+# teach_front（教学展示前端）
 
-本目录是独立于 `front` 的演示前端，面向比赛/教学视频展示。  
-目标是用更直观的方式展示机械臂控制、正逆解、有限元可视化。
+`teach_front` 现在已切换为 **Demo1 URDF 驱动建模**，并与 `front` 共用同一套模型重建流程。
 
-## 1. 功能概览
+## 当前状态
 
-- 机械臂关节控制（J1~J4）  
-  支持滑条拖动、整机复位、关节轴线显示。
-- 教学流程演示  
-  内置步骤卡片、上一/下一步、自动播放、一键教学演示。
-- 正逆运动学演示  
-  输入目标点执行逆解，或根据当前关节计算正解。
-- 有限元可视化（演示增强版）  
-  支持热力图着色、形变夸张、风险等级、趋势图。
-- 标定与导出  
-  支持修改选中关节的 `pivot + axis`，并通过 `Write Selected J` 导出单关节 JSON。
+- 机械臂模型来源：`Demo1/urdf/Try.SLDASM.urdf`
+- 网格来源：`Demo1/meshes/*.STL`
+- 运行网格：`teach_front/web/models/raw/demo1_global_*.STL`（由脚本自动生成）
+- 运行配置：`teach_front/web/joints.json`（由脚本自动重建）
 
-## 2. 独立性说明
+## 一键重建（推荐）
 
-- 本页面与 `front` 完全独立运行。  
-- `teach_front/web` 内自带：
-  - `index.html`
-  - `styles.css`
-  - `app.js`
-  - `joints.json`
-  - `vendor/three`
-  - `models/raw`
+在工作区根目录执行：
 
-## 3. 目录结构
-
-```text
-teach_front/
-├─ README.md
-└─ web/
-   ├─ index.html
-   ├─ styles.css
-   ├─ app.js
-   ├─ joints.json
-   ├─ vendor/
-   │  └─ three/
-   └─ models/
-      └─ raw/
+```bash
+node front/web/tools/rebuild_model_from_demo1.js
 ```
 
-## 4. 快速启动
+该命令会同时更新：
 
-在项目根目录执行：
+1. `front/web/joints.json`
+2. `teach_front/web/joints.json`
+3. `front/web/raw/demo1_global_*.STL`
+4. `teach_front/web/models/raw/demo1_global_*.STL`
+5. `front/web/urdf/demo1_model.json`
+
+## 启动 teach_front
 
 ```powershell
-python -m http.server 8091 --bind 0.0.0.0 --directory "d:\04_projects\国创-数字孪生机械臂\STM32\teach_front"
+python -m http.server 8091 --bind 0.0.0.0 --directory "d:\04_projects\STM32\teach_front"
 ```
 
-浏览器打开：
+访问：
 
 ```text
-http://<你的IP>:8091/web/index.html?force=teach1
+http://<你的IP>:8091/web/index.html?force=demo1
 ```
 
-建议每次改完代码都加 `?force=时间戳`，避免缓存。
+## 说明
 
-## 5. 页面操作建议（视频拍摄版）
-
-推荐顺序（3~5 分钟）：
-
-1. 先点 `一键教学演示`，快速给出整体效果。  
-2. 切换 `教学流程` 步骤，展示“从零位到目标点”的过程。  
-3. 输入一组目标点，点击 `执行逆解`，展示自动求解。  
-4. 点击 `运行有限元演示`，调高载荷和形变倍数，强调可视化效果。  
-5. 在 `关节标定（演示）` 中修改一个关节并导出 `Write Selected J`，展示可调可配能力。
-
-## 6. joints.json 关键字段
-
-- `parts`：模型文件与关节目标组绑定。  
-- `joints`：关节定义，包含：
-  - `name`
-  - `parent`
-  - `axis`（关节轴线，父坐标系内）
-  - `pivot`（关节轴心，世界坐标）
-  - `minDeg/maxDeg/defaultDeg`
-- `lessons`：教学步骤剧本（姿态、目标点、载荷、讲解文案）。
-
-## 7. 坐标与轴线规则
-
-- `J1` 作为系统原点参考（`originJoint`），其 pivot 用于建立模型统一坐标。  
-- `J2/J3/J4` 的轴线是在其父关节坐标系里定义的，会随父关节一起运动。  
-- 这保证了“上游带动下游”的串联运动关系，避免轴线固定在世界坐标导致的错位观感。
-
-## 8. 关于 Write Selected J
-
-- 按钮会导出当前选中关节为独立 JSON 文件，并尝试复制内容到剪贴板。  
-- 浏览器环境无法直接无提示覆盖本地 `joints.json`（安全限制）。  
-- 推荐做法：导出后把该关节条目合并回 `web/joints.json`。
-
-## 9. 常见问题排查
-
-- 页面空白：
-  - 先看浏览器控制台是否有 JS 语法错误。
-  - 强刷：`Ctrl + F5`。
-  - 确认 URL 是 `/web/index.html` 而不是 `/web/` 的缓存页。
-- STL 加载失败：
-  - 优先使用 `models/raw` 内 ASCII 别名文件。
-  - 避免中文文件名在不同系统编码下出错。
-- 局域网无法访问：
-  - 确认命令用了 `--bind 0.0.0.0`。
-  - 关闭或放行 Windows 防火墙对应端口。
-- 有限元不动：
-  - 先点 `运行有限元演示`。
-  - 检查是否被 `暂停形变动画` 停住。
-
-## 10. 说明
-
-- 当前有限元模块是“教学演示增强版”，重点在可视化表达，不作为真实工程校核结果。  
-- 若后续要接入真实求解，可在 `app.js` 的 FEA 数据通道替换为后端计算结果。
+- `teach_front` 里关节的 `parent`、`pivot`、`axis` 均来自 Demo1 模型重建结果。
+- 若你更新了新的 URDF/CSV/mesh，只需替换 `Demo1` 内容并重跑重建脚本。

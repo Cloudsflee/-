@@ -6,6 +6,13 @@ const path = require("path");
 const CHAIN_TARGETS = ["base", "j1", "j2", "j3", "j4"];
 const MM_TO_M = 0.001;
 
+function defaultParentTargetForTarget(target) {
+  const key = String(target || "").trim().toLowerCase();
+  const idx = CHAIN_TARGETS.indexOf(key);
+  if (idx <= 0) return "base";
+  return CHAIN_TARGETS[idx - 1];
+}
+
 function toFiniteNumber(value, fallback = 0) {
   const n = Number(value);
   return Number.isFinite(n) ? n : fallback;
@@ -103,7 +110,7 @@ function buildUrdf(config, manifest = null) {
     lines.push(`  Source SLDASM: ${manifest.sldasmFiles.join(" | ")}`);
   }
   lines.push("  Notes:");
-  lines.push("  1) This URDF uses current demo chain base->j1->j2->j3->j4.");
+  lines.push("  1) This URDF follows joints[].parentTarget hierarchy (not fixed serial chain).");
   lines.push("  2) STL coordinates are assumed to be assembly-global (mm), so link visual origins are auto-offset.");
   lines.push("  3) STL mesh scale is set to 0.001 (mm -> m).");
   lines.push("-->");
@@ -146,14 +153,20 @@ function buildUrdf(config, manifest = null) {
     lines.push("");
   }
 
-  for (let i = 1; i < CHAIN_TARGETS.length; i += 1) {
-    const parentTarget = CHAIN_TARGETS[i - 1];
-    const childTarget = CHAIN_TARGETS[i];
+  const jointTargets = CHAIN_TARGETS.filter((target) => target !== "base");
+  for (let idx = 0; idx < jointTargets.length; idx += 1) {
+    const childTarget = jointTargets[idx];
+    const jointCfg = jointByTarget.get(childTarget) || {};
+    const parentTargetRaw = String(
+      jointCfg.parentTarget || defaultParentTargetForTarget(childTarget)
+    ).trim().toLowerCase();
+    const parentTarget = CHAIN_TARGETS.includes(parentTargetRaw)
+      ? parentTargetRaw
+      : defaultParentTargetForTarget(childTarget);
 
     const parentLink = `link_${parentTarget}`;
     const childLink = `link_${childTarget}`;
-    const jointCfg = jointByTarget.get(childTarget) || {};
-    const jointName = String(jointCfg.name || `J${i}`).trim() || `J${i}`;
+    const jointName = String(jointCfg.name || `J${idx + 1}`).trim() || `J${idx + 1}`;
     const axis = axisVector(jointCfg.axis);
     const parentFrame = framePivotMm[parentTarget] || [0, 0, 0];
     const childFrame = framePivotMm[childTarget] || [0, 0, 0];

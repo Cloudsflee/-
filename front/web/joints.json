@@ -1,5 +1,5 @@
 {
-  "note": "default mapping J1~J4",
+  "note": "refactored from Demo1 URDF @ 2026-04-24T17:24:51.924Z",
   "pivotSpace": "world",
   "modelBasePathCandidates": [
     "./raw/",
@@ -34,44 +34,35 @@
       "target": "base",
       "color": "#7e8a97",
       "files": [
-        "装配体（整体）4 - 底座-1.STL"
+        "demo1_global_base_link.STL"
       ]
     },
     {
       "target": "j1",
       "color": "#4e79a7",
       "files": [
-        "装配体（整体）4 - 旋转底座-1.STL"
+        "demo1_global_link1.STL"
       ]
     },
     {
       "target": "j2",
       "color": "#f28e2b",
       "files": [
-        "装配体（整体）4 - BC连杆-1.STL",
-        "装配体（整体）4 - 三角形连杆-1.STL",
-        "装配体（整体）4 - 上水平连杆-1.STL",
-        "装配体（整体）4 - 下水平连杆-1.STL",
-        "装配体（整体）4 - C轴摇杆-1.STL"
+        "demo1_global_link2.STL"
       ]
     },
     {
       "target": "j3",
       "color": "#59a14f",
       "files": [
-        "装配体（整体）4 - CD连杆-1.STL",
-        "装配体（整体）4 - C轴连杆-1.STL"
+        "demo1_global_link3.STL"
       ]
     },
     {
       "target": "j4",
       "color": "#e15759",
       "files": [
-        "装配体（整体）4 - 夹爪支架（大）da-1.STL",
-        "装配体（整体）4 - 齿轮1.1-1.STL",
-        "装配体（整体）4 - 齿轮抓夹（上）1.1-1.STL",
-        "装配体（整体）4 - 齿轮抓夹（下）-1.STL",
-        "装配体（整体）4 - 舵机-1.STL"
+        "demo1_global_link4.STL"
       ]
     }
   ],
@@ -80,7 +71,7 @@
       "name": "J1",
       "target": "j1",
       "servoId": 1,
-      "axis": "y",
+      "axis": "z",
       "invert": false,
       "min": 0,
       "max": 1000,
@@ -91,9 +82,9 @@
       "defaultPos": 500,
       "defaultTime": 300,
       "pivot": [
-        57.36539173126221,
-        85.82643961906433,
-        15.670886993408203
+        -56.614,
+        -181.05,
+        -150.53
       ],
       "pivotAdjust": [
         0,
@@ -115,13 +106,24 @@
         "forwardPos": 0,
         "reversePos": 0,
         "switchExtraPos": 0
-      }
+      },
+      "parentTarget": "base",
+      "closureEnabled": false,
+      "closureParentTarget": "",
+      "urdfJointName": "joint1",
+      "urdfParentLink": "base_link",
+      "urdfChildLink": "link1",
+      "urdfAxisWorld": [
+        -0.000004,
+        0,
+        1
+      ]
     },
     {
       "name": "J2",
       "target": "j2",
       "servoId": 2,
-      "axis": "x",
+      "axis": "y",
       "invert": false,
       "min": 0,
       "max": 1000,
@@ -132,9 +134,9 @@
       "defaultPos": 500,
       "defaultTime": 300,
       "pivot": [
-        227.8,
-        108.6,
-        171.5
+        -63.5186,
+        -182.2012,
+        -174.241
       ],
       "pivotAdjust": [
         0,
@@ -157,13 +159,24 @@
         "forwardPos": 0,
         "reversePos": 0,
         "switchExtraPos": 0
-      }
+      },
+      "parentTarget": "j1",
+      "closureEnabled": false,
+      "closureParentTarget": "",
+      "urdfJointName": "joint2",
+      "urdfParentLink": "link1",
+      "urdfChildLink": "link2",
+      "urdfAxisWorld": [
+        0.164453,
+        -0.986385,
+        0.000001
+      ]
     },
     {
       "name": "J3",
       "target": "j3",
       "servoId": 3,
-      "axis": "z",
+      "axis": "y",
       "invert": false,
       "min": 0,
       "max": 1000,
@@ -174,17 +187,17 @@
       "defaultPos": 500,
       "defaultTime": 300,
       "pivot": [
-        290.5,
-        211.2,
-        210
+        -15.6849,
+        -177.0649,
+        -210.2048
       ],
       "pivotAdjust": [
         0,
         0,
         0
       ],
-      "closureEnabled": true,
-      "closureParentTarget": "j2",
+      "closureEnabled": false,
+      "closureParentTarget": "",
       "closureGain": 0.9,
       "closureMaxDeg": 75,
       "closureIterations": 4,
@@ -208,7 +221,16 @@
         "forwardPos": 0,
         "reversePos": 0,
         "switchExtraPos": 0
-      }
+      },
+      "parentTarget": "j1",
+      "urdfJointName": "joint3",
+      "urdfParentLink": "link1",
+      "urdfChildLink": "link3",
+      "urdfAxisWorld": [
+        0.164453,
+        -0.986385,
+        0.000001
+      ]
     },
     {
       "name": "J4",
@@ -225,17 +247,17 @@
       "defaultPos": 500,
       "defaultTime": 300,
       "pivot": [
-        105.5,
-        241.2,
-        131.9
+        -308.1679,
+        -223.4967,
+        -35.092
       ],
       "pivotAdjust": [
         0,
         0,
         0
       ],
-      "closureEnabled": true,
-      "closureParentTarget": "j3",
+      "closureEnabled": false,
+      "closureParentTarget": "",
       "closureGain": 0.7,
       "closureMaxDeg": 45,
       "closureIterations": 3,
@@ -258,7 +280,16 @@
         "forwardPos": 0,
         "reversePos": 0,
         "switchExtraPos": 0
-      }
+      },
+      "parentTarget": "j2",
+      "urdfJointName": "joint4",
+      "urdfParentLink": "link2",
+      "urdfChildLink": "link4",
+      "urdfAxisWorld": [
+        0.337373,
+        0.056247,
+        -0.939689
+      ]
     }
   ],
   "physicalKinematics": {
@@ -273,9 +304,9 @@
       "j2": {
         "target": "j2",
         "pivot": [
-          227.8,
-          108.6,
-          171.5
+          -63.5186,
+          -182.2012,
+          -174.241
         ],
         "activeLinkLength": 135.0453738,
         "angleOffsetDeg": 0
@@ -283,9 +314,9 @@
       "j3": {
         "target": "j3",
         "pivot": [
-          290.5,
-          211.2,
-          210
+          -15.6849,
+          -177.0649,
+          -210.2048
         ],
         "activeLinkLength": 145.0310282,
         "angleOffsetDeg": 0
@@ -293,9 +324,9 @@
       "j4": {
         "target": "j4",
         "pivot": [
-          105.5,
-          241.2,
-          131.9
+          -308.1679,
+          -223.4967,
+          -35.092
         ],
         "angleOffsetDeg": 0
       }
@@ -357,21 +388,45 @@
   "assemblyLock": {
     "enabled": true,
     "disableCouplings": true,
-    "autoInferPivots": true,
+    "autoInferPivots": false,
     "maxAutoShiftMm": 280,
-    "source": "装配体（整体）4.SLDASM + 全部SLDPRT (Pack and Go)",
-    "note": "Use rigid assembly hierarchy for stable demo. Disable closure/pin heuristics to avoid model flying."
+    "source": "Demo1/urdf/Try.SLDASM.urdf + Demo1/urdf/Try.SLDASM.csv",
+    "note": "URDF-based model hierarchy. parentTarget and axis are bound to Demo1 export."
   },
   "motionLocks": {
     "axisByTarget": {
-      "j2": "x"
+      "j1": "z",
+      "j2": "y",
+      "j3": "y",
+      "j4": "z"
     },
     "parentAxisByTarget": {
-      "j2": [
-        1,
+      "j1": [
+        -0.000004,
         0,
-        0
+        1
+      ],
+      "j2": [
+        0.164453,
+        -0.986385,
+        0.000001
+      ],
+      "j3": [
+        0.164453,
+        -0.986385,
+        0.000001
+      ],
+      "j4": [
+        0.337373,
+        0.056247,
+        -0.939689
       ]
     }
+  },
+  "urdfModel": {
+    "source": "Demo1/urdf/Try.SLDASM.urdf",
+    "csv": "Demo1/urdf/Try.SLDASM.csv",
+    "rootLink": "base_link",
+    "generatedAt": "2026-04-24T17:24:51.924Z"
   }
 }

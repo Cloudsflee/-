@@ -8,7 +8,7 @@
   <meta http-equiv="Expires" content="0" />
   <link rel="icon" href="data:," />
   <title>Arm Twin Debug Panel</title>
-  <link rel="stylesheet" href="./styles.css?v=20260424-1844" />
+  <link rel="stylesheet" href="./styles.css?v=20260424-urdf1" />
 </head>
 <body>
   <main class="app-shell">
@@ -89,7 +89,7 @@
       });
       window.setTimeout(() => {
         if (!window.__APP_MODULE_LOADED__) {
-          append("app.js module not executed. Hard refresh (Ctrl+F5) and check /web/app.js?v=20260424-1844");
+          append("app.js module not executed. Hard refresh (Ctrl+F5) and check /web/app.js?v=20260424-urdf1");
         } else {
           append(`app.js module loaded (${String(window.__APP_MODULE_STAMP__ || "unknown")})`);
         }
@@ -101,7 +101,7 @@
       if (!window.__MODERN_SYNTAX_OK__) return;
       const s = document.createElement("script");
       s.type = "module";
-      s.src = "./app.js?v=20260424-1844";
+      s.src = "./app.js?v=20260424-urdf1";
       document.body.appendChild(s);
     })();
   </script>
