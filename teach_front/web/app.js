@@ -52,6 +52,7 @@ class TeachingDemoApp {
     this.rigRoot = null;
     this.modelOrigin = new THREE.Vector3();
     this.loader = new STLLoader();
+    this.modelBaseCandidates = [];
 
     this.partRecords = [];
     this.feaRecords = [];
@@ -185,11 +186,49 @@ class TeachingDemoApp {
       throw new Error(`Failed to load joints.json (${res.status})`);
     }
     this.config = await res.json();
+    this.modelBaseCandidates = this.computeModelBaseCandidates();
     this.updateOriginText();
     this.log("Config loaded", {
       joints: this.config.joints.length,
-      parts: this.config.parts.length
+      parts: this.config.parts.length,
+      modelBaseCandidates: this.modelBaseCandidates
     });
+  }
+
+  computeModelBaseCandidates() {
+    const seen = new Set();
+    const result = [];
+    const push = (value) => {
+      if (typeof value !== "string") {
+        return;
+      }
+      let path = value.trim();
+      if (!path) {
+        return;
+      }
+      if (!path.endsWith("/")) {
+        path += "/";
+      }
+      if (seen.has(path)) {
+        return;
+      }
+      seen.add(path);
+      result.push(path);
+    };
+
+    if (Array.isArray(this.config?.modelBasePathCandidates)) {
+      for (const candidate of this.config.modelBasePathCandidates) {
+        push(candidate);
+      }
+    }
+
+    push(this.config?.modelBasePath);
+    push("./models/raw/");
+    push("../models/raw/");
+    push("/models/raw/");
+    push("/web/models/raw/");
+    push("/teach_front/web/models/raw/");
+    return result;
   }
 
   initScene() {
@@ -420,33 +459,43 @@ class TeachingDemoApp {
       this.log("Target group missing", { part: part.name, target: part.target });
       return;
     }
-    const basePath = this.config.modelBasePath || "./models/raw/";
     const assetVersion = String(this.config.assetVersion || "20260424-teach4");
-    const url = `${basePath}${file}?v=${encodeURIComponent(assetVersion)}`;
-    try {
-      const geometry = await this.loader.loadAsync(url);
-      geometry.computeVertexNormals();
+    const baseCandidates =
+      Array.isArray(this.modelBaseCandidates) && this.modelBaseCandidates.length > 0
+        ? this.modelBaseCandidates
+        : ["./models/raw/"];
+    const failures = [];
 
-      const material = new THREE.MeshStandardMaterial({
-        color: new THREE.Color(part.color || "#9aa9ba"),
-        metalness: 0.12,
-        roughness: 0.56,
-        vertexColors: true
-      });
-      const mesh = new THREE.Mesh(geometry, material);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      mesh.name = file;
-      parent.add(mesh);
+    for (const basePath of baseCandidates) {
+      const url = `${basePath}${file}?v=${encodeURIComponent(assetVersion)}`;
+      try {
+        const geometry = await this.loader.loadAsync(encodeURI(url));
+        geometry.computeVertexNormals();
 
-      const record = this.createPartRecord(mesh, part);
-      this.partRecords.push(record);
-      if (record.feaActive) {
-        this.feaRecords.push(record);
+        const material = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(part.color || "#9aa9ba"),
+          metalness: 0.12,
+          roughness: 0.56,
+          vertexColors: true
+        });
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.name = file;
+        parent.add(mesh);
+
+        const record = this.createPartRecord(mesh, part);
+        this.partRecords.push(record);
+        if (record.feaActive) {
+          this.feaRecords.push(record);
+        }
+        return;
+      } catch (err) {
+        failures.push({ url, error: String(err) });
       }
-    } catch (err) {
-      this.log("STL load failed", { file, error: String(err) });
     }
+
+    this.log("STL load failed", { file, failures });
   }
 
   createPartRecord(mesh, part) {

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>temp_front Warning Mechanism Viewer</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <h1>Control Warning Mechanism Viewer</h1>
+        <p>
+          This page mirrors the current warning logic in <code>front/web/app.js</code>,
+          <code>front/web/modules/demo_kinematics.js</code>, and
+          <code>front/web/modules/demo_fea.js</code>.
+        </p>
+      </header>
+
+      <section class="panel">
+        <h2>Alert Feed</h2>
+        <p class="hint">
+          Live summary from all mechanisms below.
+        </p>
+        <ul id="alertFeed" class="alert-feed"></ul>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>IK Reachability</h2>
+          <p class="hint">
+            From <code>inverseKinematics()</code>: reachable when
+            <code>minReach &lt;= dist &lt;= maxReach</code>.
+          </p>
+          <div class="fields">
+            <label>Target X (mm)<input id="ikX" type="number" value="210" step="1" /></label>
+            <label>Target Y (mm)<input id="ikY" type="number" value="170" step="1" /></label>
+            <label>Target Z (mm)<input id="ikZ" type="number" value="80" step="1" /></label>
+            <label>Elbow
+              <select id="ikElbow">
+                <option value="down" selected>down</option>
+                <option value="up">up</option>
+              </select>
+            </label>
+            <label>Wrist Pitch (deg)<input id="ikWristPitch" type="number" value="0" step="1" /></label>
+          </div>
+          <div class="result">
+            <span id="ikReachBadge" class="badge tone-neutral">pending</span>
+            <span id="ikReachText" class="mono"></span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>IK Error Meter Tone</h2>
+          <p class="hint">
+            From <code>metricToneColor()</code> in app.js:
+            ratio = <code>errorMm / 40</code>, tone = ok/warn/bad at
+            <code>0.42</code>, <code>0.75</code>.
+          </p>
+          <div class="fields">
+            <label>Error Norm (mm)<input id="ikErrorNorm" type="number" value="12" step="0.1" min="0" /></label>
+          </div>
+          <div class="meter">
+            <div id="ikErrorFill" class="meter-fill"></div>
+          </div>
+          <div class="result">
+            <span id="ikErrorBadge" class="badge tone-neutral">pending</span>
+            <span id="ikErrorText" class="mono"></span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>Pseudo-FEA Badge</h2>
+          <p class="hint">
+            From app.js: maxRatio badge threshold:
+            <code>&lt;0.45 ok</code>, <code>&lt;0.8 warn</code>, else <code>bad</code>.
+          </p>
+          <div class="fields">
+            <label>Payload (N)<input id="feaPayload" type="number" value="52" step="0.1" min="0" /></label>
+            <label>J1 (deg)<input id="feaJ1" type="number" value="20" step="1" /></label>
+            <label>J2 (deg)<input id="feaJ2" type="number" value="58" step="1" /></label>
+            <label>J3 (deg)<input id="feaJ3" type="number" value="-45" step="1" /></label>
+            <label>J4 (deg)<input id="feaJ4" type="number" value="24" step="1" /></label>
+          </div>
+          <div class="result">
+            <span id="feaBadge" class="badge tone-neutral">pending</span>
+            <span id="feaText" class="mono"></span>
+          </div>
+          <table class="table" id="feaTable">
+            <thead>
+              <tr><th>Target</th><th>Stress Ratio</th><th>Stress MPa</th><th>Deformation mm</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </article>
+
+        <article class="panel">
+          <h2>Guard Clamp</h2>
+          <p class="hint">
+            From <code>clampByGuard()</code>: command is clamped to
+            <code>[guardMin, guardMax]</code>.
+          </p>
+          <div class="fields">
+            <label>Guard Min<input id="guardMin" type="number" value="180" step="1" /></label>
+            <label>Guard Max<input id="guardMax" type="number" value="820" step="1" /></label>
+            <label>Command Pos<input id="guardCmd" type="number" value="860" step="1" /></label>
+          </div>
+          <div class="result">
+            <span id="guardBadge" class="badge tone-neutral">pending</span>
+            <span id="guardText" class="mono"></span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>AutoPivot Shift Gate</h2>
+          <p class="hint">
+            From <code>maybeAutoInferAssemblyPivots()</code>:
+            skip when <code>shiftMm &gt; maxAutoShiftMm</code>.
+          </p>
+          <div class="fields">
+            <label>Shift (mm)<input id="pivotShift" type="number" value="330" step="0.1" min="0" /></label>
+            <label>Limit (mm)<input id="pivotLimit" type="number" value="280" step="0.1" min="5" /></label>
+          </div>
+          <div class="result">
+            <span id="pivotBadge" class="badge tone-neutral">pending</span>
+            <span id="pivotText" class="mono"></span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>Trend Warn Line Mapping</h2>
+          <p class="hint">
+            From trend chart: warning line is normalized value <code>1.0</code>.
+            Existing series mappings are:
+            <code>errorMm / 40</code>, <code>maxRatio</code>, <code>deformationMm / 18</code>.
+          </p>
+          <div class="fields">
+            <label>Error mm<input id="trendError" type="number" value="22" step="0.1" min="0" /></label>
+            <label>Max Ratio<input id="trendRatio" type="number" value="0.72" step="0.01" min="0" /></label>
+            <label>Def mm<input id="trendDef" type="number" value="7.6" step="0.1" min="0" /></label>
+          </div>
+          <div class="trend-bars">
+            <div class="trend-item">
+              <span>Error/40</span>
+              <div class="meter"><div id="trendErrorFill" class="meter-fill"></div></div>
+              <span id="trendErrorText" class="mono"></span>
+            </div>
+            <div class="trend-item">
+              <span>MaxRatio</span>
+              <div class="meter"><div id="trendRatioFill" class="meter-fill"></div></div>
+              <span id="trendRatioText" class="mono"></span>
+            </div>
+            <div class="trend-item">
+              <span>Def/18</span>
+              <div class="meter"><div id="trendDefFill" class="meter-fill"></div></div>
+              <span id="trendDefText" class="mono"></span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
